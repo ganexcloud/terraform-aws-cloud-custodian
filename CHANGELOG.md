@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.1.0](https://github.com/ganexcloud/terraform-aws-cloud-custodian/compare/v1.0.1...v1.1.0) (2026-12-15)
+
+### Features
+
+* **iam:** make access key creation optional ([#5](https://github.com/ganexcloud/terraform-aws-cloud-custodian/issues/5)) ([233e07a](https://github.com/ganexcloud/terraform-aws-cloud-custodian/commit/233e07a11d0b70aea8e243243a537d68d4463003))
+
 ## [1.0.1](https://github.com/ganexcloud/terraform-aws-cloud-custodian/compare/v1.0.0...v1.0.1) (2026-11-03)
 
 ### Bug Fixes
