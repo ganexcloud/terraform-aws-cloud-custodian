@@ -6,6 +6,22 @@ Terraform module that provisions the IAM, S3 and SQS resources used by Cloud Cus
 
 This module requires Terraform 1.6.0 or later and supports AWS provider versions from 5.40.0 up to, but not including, 7.0.0.
 
+## IAM access key
+
+The module creates an IAM access key by default when `create_iam_user` is `true`.
+To provision the user and its permissions without a key, set this option in your
+module block:
+
+```hcl
+create_iam_access_key = false
+```
+
+When `create_iam_user` is `false`, the module never creates an access key.
+
+If the module already manages a key, applying with `create_iam_access_key = false`
+deletes it. Switch any workloads that use it to replacement credentials before
+applying. Re-enabling key creation after deletion creates a new key.
+
 <!-- BEGIN_TF_DOCS -->
 ## Requirements
 
@@ -61,6 +77,7 @@ No modules.
 
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
+| <a name="input_create_iam_access_key"></a> [create\_iam\_access\_key](#input\_create\_iam\_access\_key) | Whether to create an IAM access key when create\_iam\_user is true. | `bool` | `true` | no |
 | <a name="input_create_iam_role"></a> [create\_iam\_role](#input\_create\_iam\_role) | (Required) Create iam role | `bool` | `false` | no |
 | <a name="input_create_iam_user"></a> [create\_iam\_user](#input\_create\_iam\_user) | (Required) Create iam user | `bool` | `true` | no |
 | <a name="input_create_lambda_role"></a> [create\_lambda\_role](#input\_create\_lambda\_role) | (Required) Create Lambda role | `bool` | `true` | no |

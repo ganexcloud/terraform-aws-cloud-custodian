@@ -20,7 +20,7 @@ resource "aws_iam_group_membership" "this" {
 }
 
 resource "aws_iam_access_key" "this" {
-  count = var.create_iam_user ? 1 : 0
+  count = var.create_iam_user && coalesce(var.create_iam_access_key, true) ? 1 : 0
   user  = aws_iam_user.this[0].name
 }
 
