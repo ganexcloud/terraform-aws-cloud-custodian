@@ -10,6 +10,12 @@ variable "create_iam_user" {
   default     = true
 }
 
+variable "create_iam_access_key" {
+  description = "Whether to create an IAM access key when create_iam_user is true."
+  type        = bool
+  default     = true
+}
+
 variable "create_iam_role" {
   description = "(Required) Create iam role"
   type        = bool
